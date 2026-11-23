@@ -66,6 +66,7 @@ section with a stated reason:
 ## Required invariants
 ## Explicit non-goals
 ## Reuse and centralization decision
+## Acceptance criteria
 ## Review Contract
 ## Security readiness
 ## UI readiness (when applicable)
@@ -125,6 +126,28 @@ expected contract. If the artifact is preparation-only, name the immediate
 consuming/activation ticket, accepted reason for deferral, and handoff. If
 those facts are absent, merge the work with the consumer ticket or mark the
 plan not-ready.
+
+## Acceptance criteria
+
+Each ticket lists its own completion conditions as stable, observable criteria
+(`AC-001`, etc.). For each criterion, record the accepted authority reference,
+the behavior or invariant to observe, and its Review Contract row ID(s). Cover
+the ticket's outcome, required handoffs, activation or preparation boundary,
+negative and empty-state behavior, and direct regressions when applicable.
+Do not copy the owner ticket's full criteria into a consumer ticket.
+
+Security criteria may derive from the scoped
+`engineering-security-refactor-readiness` result: include an `implement-now`
+control only when its authority trace makes it part of this ticket; cite its
+readiness ID and required evidence. Include a `preserve-seam` criterion when
+this ticket must demonstrate the invariant or prohibited coupling. A
+`deferred-policy` item is a planning finding, not an acceptance criterion.
+Framework references alone do not create ticket authority.
+
+Criteria and Review Contract rows describe the same frozen obligations at
+different levels. Keep their IDs and wording aligned; the rows supply the
+specific harness, scenarios, observations, and evidence needed to decide each
+criterion. Do not introduce an independent acceptance gate.
 
 ## Review Contract rows
 

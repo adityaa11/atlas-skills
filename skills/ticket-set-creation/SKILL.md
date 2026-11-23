@@ -83,11 +83,13 @@ of silently refactoring it.
 Run `engineering-security-refactor-readiness` for every candidate ticket or
 for every proposed split whose trust, asset, authority, persistence,
 integration, configuration, or execution boundary differs. Incorporate its
-stable readiness IDs and only ticket-authorized `implement-now` controls into
-the ticket review contract. Preserve `preserve-seam` items as invariants,
-exclusions, or boundary requirements; retain `deferred-policy` items as
-planning findings. A `planning-review-required` result blocks ticket
-finalization.
+stable readiness IDs. Turn ticket-authorized `implement-now` controls into
+security acceptance criteria and Review Contract rows. Preserve `preserve-seam`
+items as invariants, exclusions, or boundary requirements, with acceptance
+criteria when the current ticket must prove the boundary. Retain
+`deferred-policy` items as planning findings. A `planning-review-required`
+result blocks ticket finalization. Security guidance alone does not authorize
+new product behavior or a control that accepted context has not adopted.
 
 Run `frontend-awareness` when scope creates or changes user-facing UI design:
 information hierarchy, layout, visual tokens, component composition,
@@ -280,10 +282,14 @@ in the ticket-set contract and has stable identifiers for ticket, review rows,
 security readiness, UI bindings when applicable, and handoffs.
 
 Each acceptance requirement must trace to accepted authority. Convert it into
-a binary Review Contract row with the required behavior, harness/scenarios,
+an explicit, observable acceptance criterion in the owning ticket, then map it
+to a binary Review Contract row with the required behavior, harness/scenarios,
 observations, evidence, forbidden substitutes, and direct regression boundary.
-This is the contract that GO implements and CK reviews; it must not require CK
-to discover missing acceptance conditions.
+Include applicable security readiness IDs and authority traces in the criteria.
+The criteria state what completion means; their linked Review Contract rows
+state how GO proves it and CK reviews it. Keep them synchronized rather than
+creating a second independent acceptance contract. CK must not have to discover
+missing acceptance conditions.
 
 For future tickets, specify which visual or other observations require a new
 capture at the ticket's code revision and which stable comparison baselines may
@@ -332,6 +338,8 @@ Before declaring a ticket set ready, verify that:
   ephemeral rather than part of the intended migration graph;
 - every data-dependent ticket declares its empty/initial-state contract and
   adequate first-use evidence, or is blocked on the required product decision;
+- every ticket has explicit, ticket-scoped acceptance criteria linked to Review
+  Contract rows, including authorized security requirements and boundary proof;
 - every Review Contract row traces to accepted authority and names adequate
   evidence; UI and security bindings are included only when applicable;
 - the dependency graph agrees with every ticket's declared dependencies and

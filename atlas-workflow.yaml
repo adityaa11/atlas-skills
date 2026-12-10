@@ -1,0 +1,13 @@
+# Local staging artifact store for manual Atlas skill tests in this repository.
+version: 1
+
+artifact_store:
+  expected_remote: '../.atlas-origin.git'
+  required: true
+
+artifact_delivery:
+  commit: required
+  push: optional
+
+source_binding:
+  require_commit_sha: true

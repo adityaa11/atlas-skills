@@ -41,7 +41,8 @@ symlink, or no mount at all is an access mechanism, not artifact authority.
   atlas-artifacts.yaml
   contexts/
     index.md
-    project.md
+    project-v1.md
+    supporting-project-v1.md
     stack.md
     implementation/
       index.md
@@ -51,9 +52,12 @@ symlink, or no mount at all is an access mechanism, not artifact authority.
   evidence/
 ```
 
-Use relative links within the artifact repository. A Project Context owns the
-context index; Stack and Implementation Context add only their own index
-entries. GO and CFC write ticket/checkpoint records under `tickets/` and
+Use relative links within the artifact repository. The versioned Project
+Context and supporting document share a revision number; the context index
+identifies the current pair. Consumers must follow the index instead of
+assuming a fixed Project Context filename. A Project Context owns the context
+index; Stack and Implementation Context add only their own index entries. GO
+and CFC write ticket/checkpoint records under `tickets/` and
 `checkpoints/`. CK and HMN write durable decision records under `feedback/`.
 
 ## Immutable evidence references

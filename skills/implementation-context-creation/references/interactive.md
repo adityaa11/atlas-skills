@@ -162,7 +162,7 @@ IMPLEMENTATION CONTEXT PREVIEW
 
 Status: ready
 Inputs:
-- .atlas/contexts/project.md
+- current versioned Project Context and supporting document linked from .atlas/contexts/index.md
 - .atlas/contexts/stack.md
 - repository evidence: [paths]
 

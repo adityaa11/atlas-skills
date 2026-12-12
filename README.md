@@ -104,6 +104,15 @@ artifact-repo/
 └─ evidence/
 ```
 
+## Skill testing output
+
+Skill evaluations live in the separate `atlas-skills-artifacts` checkout.
+Its `tests/` directory contains case definitions, formats, runners, and run
+records. For testing, copy its `atlas-test.local.example.yaml` to the ignored
+`atlas-test.local.yaml` there and set the absolute `atlas_skills_path` to this
+source checkout. That configuration is required only for testing. Normal
+commands such as `export` and `validate` work without it.
+
 ## Commands
 
 The exported skills include `modern-web-guidance`. In a target repository, use

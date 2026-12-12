@@ -1,8 +1,8 @@
-# Local staging artifact store for manual Atlas skill tests in this repository.
+# Artifact store for Atlas skill tests in this repository.
 version: 1
 
 artifact_store:
-  expected_remote: '../.atlas-origin.git'
+  expected_remote: 'https://github.com/adityaa11/atlas-skills-artifacts.git'
   required: true
 
 artifact_delivery:

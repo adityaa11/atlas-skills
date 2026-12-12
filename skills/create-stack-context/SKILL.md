@@ -57,7 +57,9 @@ interactive workflow.
    [shared Atlas Artifact Store Contract](../_shared/atlas-artifact-store-contract.md).
 2. Find the canonical context index at `.atlas/contexts/index.md` before
    reading individual context files.
-3. Locate the current Project Context at `.atlas/contexts/project.md`.
+3. Follow the canonical context index to the current versioned Project
+   Context. Read its matching supporting document when source status or an
+   unresolved decision affects stack selection.
 4. Inspect only high-signal evidence needed to verify a stack decision:
    Project Context, repository guidance, existing environment metadata, and
    authoritative technology documentation when a current capability,

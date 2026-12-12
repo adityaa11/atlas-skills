@@ -1,108 +1,87 @@
-# Interactive chat protocol
+# Project Context interactive protocol
 
-Use this protocol to make Project Context creation feel like a guided form
-inside the conversation.
+Use the chat after recording the Project Context draft to review
+whether it states the user's operational needs as a usable project request.
+Use heading coverage to find omissions, sourced suggestions to resolve them,
+and the end-product vision to check the overall request with the user. The
+draft is a standalone request. Its uncertainty and review state are visible in
+the chat board and matching supporting document, not in the request body.
 
-## 1. Start with an assessment board
+## Continue an active review
 
-After inspecting available sources, show a compact board. Use these statuses:
+Use the current chat's Project Context draft and last pending question to
+interpret concise replies such as “yes,” “use option two,” “not the admin,” or
+“the file is at this path.” Apply the reply to the proposed vision or owning
+heading, update the draft and coverage board, then make the next supported
+suggestion. Do not restart intake or ask for the same information again.
 
-- `complete` - supported and usable;
-- `partial` - some useful information exists but clarification is needed;
-- `missing` - no usable information found;
-- `conflicted` - credible sources disagree;
-- `to-confirm` - a role or decision is material but not established; and
-- `not-applicable` - explicitly irrelevant to this project.
+If the user explicitly asks to continue or revise Project Context in a later
+chat, read the current pair from the index and the open decisions in its
+supporting document to resume.
+Without an active review, a bare confirmation has no reliable referent; ask
+what the user is confirming. If the user clearly starts a different task,
+follow that task rather than treating its words as Project Context answers.
 
-Use the lenses that fit the project. A typical first board is:
+## Assessment board
 
-```text
-PROJECT CONTEXT READINESS
+After recording and assessing the draft, show a compact board based on every
+heading in the format selected by the [shared resolver](../../_shared/resolve-format.mjs).
+Each unsatisfied row should
+point to a supported proposed
+resolution, plausible options, or a specific decision only the user can make.
+Show the format's required vision content as its own row. Combine other rows
+only when their individual status
+remains clear. Use `satisfied`, `partial`, `missing`, or `conflicted`; use
+`not-applicable` only with a supported reason. Mark an unconfirmed decision
+`to-confirm`. Name the exact gap and its evidence for every unsatisfied row.
+The board is a decision aid, not a numeric quality score. Do not ask for a
+budget, sponsor, deployment detail, integration policy, or other conventional
+project field solely because it is absent. Prioritize a gap only when it
+changes the requested work, product boundary, or acceptance.
+Never copy board labels such as `partial`, `to-confirm`, or `needs-review` into
+the request. The index and supporting document record readiness.
 
-[complete] Project identity and rationale
-[partial]  Objectives and outcomes
-[missing]  Scope and non-goals
-[to-confirm] Decision authority
-[complete] Current and target state
-[partial]  Constraints and dependencies
-[missing]  Success / acceptance basis
-[complete] Evidence and contradictions
+## Research and suggestions
 
-Blocking gaps: 3
-Proposed status: needs-review
-```
+Research only gaps where evidence can improve the operational request. Match the
+professional lens to the gap and report sources, findings, implications, and
+candidate wording or options that could satisfy the heading's purpose. Keep
+an external convention or professional recommendation distinct
+from the user's chosen product, policy, scope, and success target. If the user
+names a source path, inspect it before making suggestions about its contents.
 
-Do not pretend the board is a numeric quality score. It is a decision aid that
-shows what needs attention.
+## Vision confirmation
 
-## 2. Ask focused questions
+Present the draft's candidate end-product vision in plain language. Ask the user to
+confirm or correct the main actors, their start-to-finish experience, key
+handoffs and exceptions, and product boundary. If the account is too thin to
+form a candidate, ask the smallest questions needed and present the candidate
+afterward. Record confirmation as user intent; do not infer it from silence.
+After any correction, recheck the affected objectives, deliverables, rules,
+and success criteria.
 
-Prioritize questions in this order:
+## Revise and complete
 
-1. project identity, problem, and objective;
-2. scope and non-goals;
-3. sponsor, owner, and decision authority;
-4. current state, target state, and material boundary;
-5. constraints, dependencies, and obligations; and
-6. success or acceptance basis.
+Treat the conversation as a working session on the draft, not a form the user
+must fill alone. For the next material gap, show: (1) what the current context
+and research support, (2) a concrete suggested statement or two plausible
+options, (3) why that proposal serves the heading's purpose, and (4) the
+focused confirmation or choice needed. If evidence cannot support a
+recommendation, explain the limit and ask a specific question with its
+consequence. Do not ask for information already present or repeat a generic
+questionnaire.
 
-Ask no more than three related questions in one round unless the user asks to
-see the full questionnaire. Do not ask for technical choices, package names,
-architecture, implementation tasks, or ticket detail. If a technical detail is
-actually a current project constraint, ask only for the project-level meaning
-and provenance of that constraint.
-
-When a question is non-blocking, label it as optional, deferred, or
-`to-confirm` rather than treating it as a blocker.
-
-## 3. Reconcile every answer
-
-After each user answer:
-
-1. map it to the relevant project lens;
-2. classify its claim state;
-3. update the board;
-4. identify any new contradiction or scope impact; and
-5. ask the next smallest set of high-value questions.
-
-If the user says to skip something, record the appropriate classification and
-continue. Do not repeatedly ask the same question unless new evidence changes
-its importance.
-
-## 4. Preview before writing
-
-When no blocking project question remains, show a concise preview:
-
-```text
-PROJECT CONTEXT PREVIEW
-
-Status: ready
-Will update:
-- .atlas/contexts/index.md
-- .atlas/contexts/project.md
-
-Still deferred:
-- [non-blocking item]
-
-Please confirm, revise a section, or continue investigating.
-```
-
-If the user requests a revision, update the affected claim and re-run the
-readiness check. If the user confirms, write only the approved Project Context
-and index.
-
-## 5. Support natural navigation
-
-Recognize natural language equivalents of:
-
-- "what is missing?" - show the board and blockers;
-- "continue" - ask the next focused questions;
-- "skip" - classify the current item as deferred or `to-confirm`;
-- "review" - show the current preview without writing;
-- "revise the objective" - reopen that lens;
-- "save" - write only after preview and confirmation; and
-- "start over" - discard the in-memory draft, not existing files, unless the
-  user explicitly asks to replace them.
-
-The user should never need to know the internal lens names or file schema to
-complete the interaction.
+After each answer, revise the owning draft section, preserve accepted IDs,
+update trace links and supporting-document status, and reassess affected headings. Use the new
+answer to prepare the next grounded suggestion. Ask only the smallest related
+questions needed for remaining material gaps. A heading is
+satisfied when its applicable purpose is met by supported, usable project
+meaning, or a supported finding explains why no item applies. All selected
+headings must appear and be assessed; a positive assumption, risk, or open
+decision is not required. Mark the artifact `ready` only when every applicable
+purpose and the format's required vision content are satisfied, the user has confirmed the
+vision, trace links are coherent, and no material contradiction or decision
+remains unresolved. Otherwise retain
+`draft` or `needs-review` in the supporting document and the index, and report the open work
+in chat. Write only the Project
+Context, its matching supporting document, and its index.

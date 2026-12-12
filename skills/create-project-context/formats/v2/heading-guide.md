@@ -1,0 +1,298 @@
+# Project Context Format v2 heading guide
+
+Use this guide with [Format v2](format.md) and the shared
+[Project Context contract](../../references/contract.md). Assess each of the four primary
+headings and the required end-product vision as instruments for producing an
+operational-needs project request, not as a form to fill. First determine what
+the project is asking to change in real work; use the headings to organize and
+check that account. Do not count paragraphs or filled subheadings. SAFARA
+examples below come from the
+12-page *Safara — Sistem Administrasi Travel Umrah, Business PRD / Project
+Request*, dated 27 July 2026. Page references identify evidence in that PDF.
+The examples illustrate how a request moves from operational problem to
+working result and acceptance; they are not a universal template or approved
+decisions for another project. Sample data,
+mockups, and diagrams in the PDF are examples, not proof of deployed behavior.
+
+## Writing rules
+
+Use plain-language content design: frontload the point of each section, make
+headings describe what the reader can find, and divide long documents into
+navigable sections. These practices follow the [ONS content-structure
+guide](https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content)
+and [Microsoft's scannable-content
+guide](https://learn.microsoft.com/en-us/style-guide/scannable-content/).
+Apply them to the presentation of project meaning, not as a reason to omit
+supported detail.
+
+- Preserve the full supported project meaning when improving readability. Break
+  dense sections into short, descriptive `###` or `####` subsections, lists, or
+  tables by reader question. Do not shorten away supported rules,
+  exceptions, boundaries, or trace links to make the page look
+  concise. A reader should be able to find one topic without rereading an
+  unrelated paragraph.
+- Keep each paragraph or list item focused on one idea. Put the decision or
+  result first, then its supporting detail. Use descriptive headings that name the content,
+  not generic labels such as “More details.”
+- Give long workflow chapters a short orientation and local sections for the
+  distinct actors, handoffs, rules, and exceptions actually supported. For an
+  evidenced multi-actor or branching journey, include a compact diagram near
+  its explanation. Use the diagram to make responsibility, order, handoffs, or
+  decision paths visible; use prose for purpose and rules. Keep meaningful
+  diagrams even when prose also mentions the flow. Avoid invented steps and
+  duplicate diagrams that add no new reading value.
+- Lead with project meaning. Write established project direction as ordinary
+  prose. Never promote an external example into a project decision. Use an
+  institutional voice: do not narrate how the assistant reached a claim or how
+  the user responded. Put review history and uncertainty in the companion
+  supporting document.
+- Define an abbreviation or domain term in plain language on first use. For
+  example, discrete production assembles countable units; batch production
+  makes a defined quantity using a formula or recipe. Use those definitions
+  only when they fit the project's stated production modes.
+- Put a substantive claim in one owning location. Use a short reference from
+  another heading when a relationship matters; avoid repeating normative text.
+- Write accepted outcomes, capabilities, deliverables, and acceptance in plain
+  language in the project request. Keep stable `OUT`, `DEL`, `REQ`, and `SC`
+  IDs and their trace links in the matching supporting document. A reader of
+  the request should not need to decode a label such as `REQ-04 (DEL-01)`.
+- Use capabilities, rules, and outcomes at the detail needed to state the
+  operational request. Retain explicit source requirements when a field,
+  status, calculation, access restriction, or exception changes the business
+  decision or promised result. Do not create such details from a generic
+  catalog or inferred data model. Leave API details, test scripts, and
+  implementation decomposition to later work.
+- Apply an inclusion check to each substantive detail: is it requested or
+  evidenced for this project, and does it explain the problem, actor, workflow,
+  operational decision, scope, deliverable, or acceptance? If neither answer
+  is yes, leave it out of the versioned project request. Keep useful research
+  and unapproved candidates in the review conversation or supporting document,
+  as appropriate.
+- A user may adopt a researched list as package scope. Preserve that decision
+  accurately, but do not convert every typical module feature into accepted
+  behavior. Describe only the workflow depth the evidence supports.
+- Use domain-specific `###` workflow names only where they make the document
+  easier to navigate. Use `####` descriptions, actors, entry conditions, flow,
+  capabilities, rules, outcomes, or related workflows only when useful. A
+  compact paragraph can do several jobs. Do not force a linear sequence or a
+  single entry/exit pair on branching, repeating, or continuous processes.
+- Give cross-workflow relationships a direction and meaning when known, such as
+  “supplies payment state” or “consumes readiness as an eligibility condition.”
+  A link alone must not imply chronological execution. Use ordinary Markdown
+  anchors or relative links; create new explicit IDs only if stable references
+  cannot otherwise be maintained.
+- Keep the interactive coverage board and supporting record out of the reader-facing
+  artifact. Put inspected sources, consequential claim states and authorities,
+  the exact source code repository and commit, readiness, open decisions and
+  their impact, and drift triggers in `supporting-project-vN.md`. Put proposed
+  wording, questions, and options in the review conversation. An addendum may
+  record decision history only if the user asks for one.
+
+## Heading purposes and generation checks
+
+### `## Context`
+
+**Reader question:** What is this project, why does it exist, what change is
+intended, and where are its boundaries?
+
+Describe the product or initiative, verified current operating state, problem
+or opportunity, the requested operational change, intended outcomes (`OUT`),
+scope and non-goals, target state, and project-wide constraints, assumptions,
+dependencies, or transition posture where material. Project Description,
+Project Background, and Project Objectives
+are useful conditional subheadings, not additional primary headings. Separate
+the observed baseline from future intent. A brief or prototype is evidence of
+an idea, not proof that a system is live. If the problem or boundary is unknown,
+record the precise gap in the supporting document and review; do not add a placeholder to
+the request. Do not manufacture metrics, exclusions, a technology
+choice, or a current system from silence.
+
+**SAFARA illustration:** The document describes records dispersed across
+spreadsheets, chat, payment proofs, and document folders. Its desired change is
+a shared internal web application for administration from registration through
+departure (p. 2). The cover bounds the request to one company and one branch
+(p. 1). The business goals include reducing recording errors, making quota and
+payment monitoring easier, speeding document checks, and admitting only
+eligible pilgrims to a final manifest (p. 2). These are stated aims; the PDF
+does not supply numeric improvement targets or prove a deployed baseline.
+
+**Generation check:** Can a reader explain why this operational request exists
+and what change the requested product should make? Can the reader distinguish
+present problem, target product, accepted outcomes, and scope? Does each
+accepted outcome have a plausible deliverable, with any coverage gap tracked in
+the supporting document?
+
+### `## Stakeholders and Governance`
+
+**Reader question:** Who participates in the requested work and what do they do? Where relevant, who
+settles project decisions?
+
+Include users, other stakeholders, external actors, responsibilities, and role
+permissions when supported. Include project decision or approval authority
+only when the source establishes it or a specific unresolved decision makes it
+material. Do not infer a sponsor, product owner, or approver from document
+authorship or an application role. Do not add a generic authority-gap paragraph
+solely to complete the heading. Refer from workflow sections to canonical role
+definitions instead of restating the full permission model.
+`### Users and Roles` is an optional subsection, not another primary heading.
+
+**SAFARA illustration:** The PDF names Owner/Admin, Finance, and Operations.
+Finance records and checks payments; Operations checks documents, travel
+status, readiness, and manifests; Owner/Admin can manage the broader data set
+(pp. 2–3). It also limits users to their own work and blocks deactivated users
+(p. 2). These are application responsibilities and permissions. The PDF does
+not establish who could approve a project scope change or sign off the
+Project Context. That absence alone does not require a separate section or
+block readiness.
+
+**Generation check:** Are the main actors and their responsibilities clear? If
+project decision authority materially affects the described work, is an
+established authority stated accurately, with any unresolved issue kept in
+the supporting document rather than projected into a request role?
+
+### `## Business Workflows`
+
+**Reader question:** What work must the requested product enable, how do
+meaningful processes work, what must the product support, and what conditions
+must remain true?
+
+Start with an explicitly identifiable end-product vision: a coherent statement of the
+future product, principal actors, meaningful result, and consequential external
+boundary. A `### End-product vision` subsection is optional. Explain the
+end-to-end journey, handoffs, and important exceptions
+either there or in an optional overview. Give each meaningful workflow a
+recognizable section boundary or clear link. Within it, keep the business flow,
+functional capabilities (`REQ`), and business rules and constraints together.
+Include purpose, actors, entry conditions or state prerequisites when supported,
+actions and decisions, outcomes, and related workflows as needed. Place a
+source-stated rule with the decision it governs, as SAFARA does for payment
+verification, readiness, and manifest eligibility. Do not invent
+a trigger or force all processes into a single chronology.
+
+**SAFARA illustration:** The overview moves from package and departure setup
+to registration, billing, Finance payment verification, document checks,
+Operations travel status, readiness, and final manifest (p. 3). A distinct
+*Billing and Payment* section should keep the rule that only accepted payments
+reduce the outstanding balance beside the payment states Menunggu Pemeriksaan,
+Diterima, and Ditolak (pp. 6–7). A *Travel Readiness Assessment* section can
+show that payment, mandatory documents, passport, visa, insurance, and ticket
+state determine Siap or Terhambat, with all blockers displayed and changes
+reflected when underlying state changes (pp. 8–9). A *Departure Manifest*
+section then consumes readiness: only Siap pilgrims may enter the final
+manifest (pp. 9–10). These are state and eligibility relationships; they do
+not prove a single one-time trigger for readiness evaluation.
+
+For example, a project-specific draft could make the relationships navigable
+without turning every subsection name into a required template:
+
+```md
+### Billing and Payment
+Finance verifies recorded payments. Only Diterima payments reduce the
+outstanding balance; Menunggu Pemeriksaan and Ditolak do not (pp. 6–7).
+
+### Travel Readiness Assessment
+Consumes accepted payment state from [Billing and Payment](#billing-and-payment)
+and document and travel-condition states. Show every unmet condition when the
+pilgrim is Terhambat (pp. 8–9).
+
+### Departure Manifest Finalization
+Consumes Siap eligibility from
+[Travel Readiness Assessment](#travel-readiness-assessment). Only Siap pilgrims
+may enter the final manifest (pp. 9–10).
+```
+
+These anchors work only when the corresponding sections appear in the
+artifact. The relationship words, not the links alone, carry the meaning.
+
+Shared dashboard/reporting and activity history can have one cross-workflow
+location when material (pp. 10–11). Project-wide privacy belongs with scope or
+constraints in Context; role access belongs in Governance; affected workflows
+may refer to either. For a library, infrastructure change, or migration, a
+consumer, operational, or transition flow may be more suitable than a
+commercial business process. If none is meaningful, explain why and place
+supported capabilities without fabricating a workflow.
+
+**Generation check:** Is the product vision explicit in the request and
+separately verified in the review record before `ready`? Can a reader follow the main actors from entry
+to meaningful result, identify handoffs and important exceptions, find each
+accepted capability or rule, with its authority and deliverable link in the
+supporting document, and understand local and
+shared rules without hunting through unrelated sections? Does each meaningful
+workflow have a clear boundary or link and an explained relationship to other
+workflows when that relationship is consequential? For a supported multi-actor
+or branching journey, does a diagram show the meaningful handoffs or choices?
+Are domain terms understandable without the creating conversation?
+
+### `## Success and Acceptance`
+
+**Reader question:** What result is being requested for delivery, and what
+observable evidence
+would show that the project fulfilled its intended outcomes?
+
+Include acceptance criteria that are supplied or accepted for this project.
+Where none are supplied, propose a small business-level check in the review
+conversation, without converting it into an accepted condition or placing a
+"criteria not selected" sentence in the request.
+Distinguish deliverables (`DEL`) from product
+capabilities, observable project success (`SC`) from illustrative review
+scenarios, and accepted criteria from suggestions. State inclusions,
+exclusions, later work, and transition or handover commitments only when
+supported. Link each `DEL` to an `OUT` and each accepted `SC` to an `OUT` and
+relevant `REQ`. Keep scenarios at business level; do not write ticket-level
+test steps or invent KPI thresholds or sign-off authority. Record an
+acceptance-authority gap only if it blocks a specific acceptance decision.
+`### Acceptance Criteria` is a useful conditional subsection, not an H2.
+
+**SAFARA illustration:** The requested handover includes an operational web
+application, initial accounts for the three roles, role-specific guidance,
+training or handover, and downloadable reports and manifests (p. 12). The PDF
+also lists a 14-day correction guarantee after acceptance (p. 12); retain it
+only when that source is the project's actual agreed scope. Its acceptance
+basis includes correct quota and payment calculations, clear blockers for
+Terhambat pilgrims, exclusion of Terhambat pilgrims from the final manifest,
+restricted document access, and viewable activity history (p. 12). The
+scenario list checks examples such as rejecting a registration at full quota,
+showing an unpaid pilgrim as Terhambat, and finalizing a manifest (p. 11).
+Illustrative scenarios do not automatically become accepted `SC` records.
+
+**Generation check:** Are committed outputs and acceptance conditions
+understandable? Can a reader see which outcomes each deliverable and success
+condition supports? Track trace IDs, unapproved examples, and drift evidence in the supporting document
+and review, rather than in the request body.
+
+## Downstream lookup check
+
+| Consumer needs to find | V2 location |
+| --- | --- |
+| Project identity, observed baseline, problem, target, outcomes, scope, and project-wide constraints | `## Context` |
+| Users and role responsibilities; decision authority only when material | `## Stakeholders and Governance` |
+| End-product vision, main journey, workflow-local capabilities and rules, exceptions, handoffs, and shared behavior | `## Business Workflows` |
+| Deliverables, success conditions, acceptance basis, and illustrative scenarios | `## Success and Acceptance` |
+| Sources, claim states, exact source code baseline, readiness, and drift triggers | Matching `supporting-project-vN.md` |
+| User decisions, probing results, and open confirmations | Matching `supporting-project-vN.md` and review conversation |
+
+Review and the supporting document must distinguish `not decided`, `not applicable`, and
+`out of scope`. The request states only actual scope boundaries. A proposed
+example cannot become an accepted `REQ` or `SC` just by appearing in review.
+The index locates the artifact and summarizes version/status;
+it does not replace the project account.
+
+## Whole-document checks
+
+1. A human reader can explain the operational problem, requested product,
+   actors, resulting work, consequential rules, scope, and acceptance without
+   decoding Atlas tags.
+2. `OUT` to `DEL`, `DEL` to `OUT`, `REQ` to source/authority and applicable
+   `DEL`, and `SC` to `OUT` links remain coherent in the supporting document.
+   The project request itself has no Atlas trace labels.
+3. Current facts and accepted targets remain distinct in the request;
+   proposals, conflicts, and decision history remain in the supporting document. A polished
+   four-heading outline with a blocking decision stays
+   `needs-review`.
+4. Shared rules have one authoritative home, workflow relationships explain
+   their direction, and no material source requirement disappears merely
+   because it is detailed.
+5. Remove repeated claims, decorative diagrams, template filler, generic
+   industry detail, and inventories of unknowns that do not change the request.
+   Keep explicit source detail that defines an operational decision or
+   acceptance; leave implementation detail to later artifacts.

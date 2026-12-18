@@ -70,7 +70,8 @@ supported detail.
   as appropriate.
 - A user may adopt a researched list as package scope. Preserve that decision
   accurately, but do not convert every typical module feature into accepted
-  behavior. Describe only the workflow depth the evidence supports.
+  behavior or a sidebar item. Describe only the workflow depth the evidence
+  supports.
 - Use domain-specific `###` workflow names only where they make the document
   easier to navigate. Use `####` descriptions, actors, entry conditions, flow,
   capabilities, rules, outcomes, or related workflows only when useful. A
@@ -169,6 +170,58 @@ source-stated rule with the decision it governs, as SAFARA does for payment
 verification, readiness, and manifest eligibility. Do not invent
 a trigger or force all processes into a single chronology.
 
+For a user-facing application, examine the start of the journey before the
+first business transaction. Determine whether the product has a landing page
+or other content that anonymous visitors can view without signing in, and
+what that content helps them do. Separately determine whether accounts are
+self-registered, invited, or created by an administrator; how authorized users
+sign in and sign out; and how administrator and role-based users reach their
+work. A public page does not imply self-sign-up, and self-sign-up does not
+imply a public content experience. These are focused prompts for applicable
+decisions, not a required feature list. Do not infer either feature, or a
+separate menu item for sign-in or sign-out, from the existence of roles.
+Keep the canonical roles and permissions in Stakeholders and Governance, and
+describe only consequential access behavior in Business Workflows.
+
+After the actor paths, infer likely business domains from the user's context
+and intended result. Start with the domain that enables the first meaningful
+task, then examine each other in-scope domain in the order its activity becomes
+relevant. For each domain, propose the master data users maintain and the
+applicable create, view, change, and remove or deactivate process. Probe who
+performs each operation, any business restriction, and what must already exist.
+Then identify the activities and decisions using those data, their handoffs
+to other domains, and the module and menu destination that lets each actor
+reach the work. Present candidate operations and placements for confirmation;
+do not assume unrestricted deletion, a separate menu for every data type, or
+that all setup tasks have a fixed sequence. The request should make the path
+from initial data through the first transaction and later work clear without
+becoming only a master-data catalog.
+
+For an application with a sidebar, add a compact navigation direction within
+Business Workflows when evidence supports it. Group the module families that
+organize the work and identify the user-facing menu destinations within each
+group. State what users accomplish at each destination, which actor uses it
+when established, and which workflow it opens or supports. Mark initial and
+later scope distinctly. A table or short nested list is enough; keep detailed
+business behavior in the owning workflow sections. A module can contain several
+menu destinations, and a workflow can span several modules. A heading in this
+document is not automatically a menu item. Shared work should have one clear
+navigation home with cross-workflow access described where material. Do not
+turn states, actions, or data fields into separate menus solely because they
+appear in a capability list. Do not specify routes, layouts, icons, or a full
+screen inventory at this level.
+
+Do not wait for a mockup. When the source establishes module names or workflow
+capabilities but no navigation, derive a candidate module and menu grouping
+from actors, recurring work, shared data, and scope phase. Record the proposal
+and its evidence in the supporting document, show it in the interactive review,
+and ask the user to confirm the structure or a consequential placement. Put
+only supported or accepted navigation direction in the request. A supplied
+mockup can add evidence for labels and grouping, but an illustrative screen
+does not by itself settle the complete menu hierarchy, role visibility, or
+whether every label is committed scope. If sidebar navigation is not part of
+the product, do not manufacture one.
+
 **SAFARA illustration:** The overview moves from package and departure setup
 to registration, billing, Finance payment verification, document checks,
 Operations travel status, readiness, and final manifest (p. 3). A distinct
@@ -181,6 +234,16 @@ reflected when underlying state changes (pp. 8–9). A *Departure Manifest*
 section then consumes readiness: only Siap pilgrims may enter the final
 manifest (pp. 9–10). These are state and eligibility relationships; they do
 not prove a single one-time trigger for readiness evaluation.
+
+The SAFARA PDF also separates workflow from navigation. Its *Alur Utama*
+diagram has nine actor and system steps (p. 3). The illustrative document
+inspection screen shows sidebar labels Dashboard, Keberangkatan, Registrasi,
+Pembayaran, Dokumen, Manifest, and Laporan (p. 8). Kesiapan is a consequential
+evaluation in the workflow (pp. 8–10) but is not a sidebar label in that
+mockup; Dashboard and Laporan are visible navigation labels but are not steps
+in the nine-step diagram. This is an illustration of the distinction between
+workflow and navigation, not a requirement to obtain a mockup or proof that
+every workflow needs its own menu.
 
 For example, a project-specific draft could make the relationships navigable
 without turning every subsection name into a required template:
@@ -222,6 +285,14 @@ workflow have a clear boundary or link and an explained relationship to other
 workflows when that relationship is consequential? For a supported multi-actor
 or branching journey, does a diagram show the meaningful handoffs or choices?
 Are domain terms understandable without the creating conversation?
+For a user-facing application, is any anonymous landing or content experience
+clear and distinct from account creation and authenticated entry? Can a reader
+identify the first business domain, its necessary master data, their owners
+and dependencies, and the first transaction they
+enable? Are unsupported sign-up or CRUD assumptions kept in the review?
+For a sidebar application, can a downstream reader identify the intended
+module groups and menu destinations, the work each opens, and which belong to
+initial versus later scope, without mistaking workflow steps for navigation?
 
 ### `## Success and Acceptance`
 
@@ -266,7 +337,7 @@ and review, rather than in the request body.
 | --- | --- |
 | Project identity, observed baseline, problem, target, outcomes, scope, and project-wide constraints | `## Context` |
 | Users and role responsibilities; decision authority only when material | `## Stakeholders and Governance` |
-| End-product vision, main journey, workflow-local capabilities and rules, exceptions, handoffs, and shared behavior | `## Business Workflows` |
+| End-product vision, main journey, applicable access and initial domain setup, workflow-local capabilities and rules, exceptions, handoffs, shared behavior, and supported module/sidebar direction for a navigable application | `## Business Workflows` |
 | Deliverables, success conditions, acceptance basis, and illustrative scenarios | `## Success and Acceptance` |
 | Sources, claim states, exact source code baseline, readiness, and drift triggers | Matching `supporting-project-vN.md` |
 | User decisions, probing results, and open confirmations | Matching `supporting-project-vN.md` and review conversation |

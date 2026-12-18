@@ -36,6 +36,16 @@ project-wide constraints or assumptions when consequential.
 authority and approval boundaries when material. `## Business Workflows` owns the
 vision and meaningful business, operational, consumer, or lifecycle flows,
 including their high-level capabilities and consequential local rules.
+For a user-facing application, show the applicable entry and access path,
+initial actor paths, and domain data needed before its first meaningful
+transaction. Follow later in-scope domains through their data maintenance,
+activities, decisions, and handoffs. Keep role responsibilities in
+Stakeholders and Governance; describe access and setup steps in Business
+Workflows when they affect the journey.
+For a navigable application, Business Workflows also gives supported direction
+for how users find that work: the module groups and menu destinations expected
+in the sidebar, their workflow purpose, and their initial or later scope.
+Do not treat workflow headings or every capability as automatic menu items.
 `## Success and Acceptance` owns committed deliverables, observable
 success conditions, acceptance basis, and representative review
 scenarios when supported. Place shared rules once at their appropriate authority
@@ -49,11 +59,14 @@ mapping, proposed wording, and a focused list of confirmations still needed.
 Each pending confirmation names why it matters and the next question. The
 context index links both files and identifies the current pair. The document
 revision `vN` is separate from the format version `create-project-context@v2`.
-On a substantive refresh, keep the older pair and publish a matching next
-revision; the index points to the latest pair.
+Interactive clarifications and incremental decisions update the current pair
+without changing `vN`. A new matching pair is required only for a material
+redefinition or explicit revision or migration request under SKILL.md; retain
+the older pair and point the index to the new pair.
 
-The four headings organize output; they do not require a module section, a
-risk inventory, or a decision-authority paragraph. Include a compact diagram
+The four headings organize output; they do not require a module section for
+products without modules, a risk inventory, or a decision-authority paragraph.
+Include a compact diagram
 for a supported multi-actor or branching workflow when it helps show handoffs
 or decisions. Keep explicit
 operational conditions beside the workflow they govern. A general industry
@@ -89,8 +102,12 @@ index, without the creating chat:
 - system users and role permissions versus project decision authority, when
   the latter affects a specific project decision;
 - the end-product vision, actors, handoffs, exceptions, and external boundary;
+- for a user-facing application, the supported entry and role paths, domain
+  data maintenance, and first setup needed to begin the core work;
 - accepted capabilities and consequential rules (`REQ`) versus examples and
   proposed requirements;
+- for a navigable application, supported module groups and sidebar menu
+  destinations versus workflow steps and unapproved navigation suggestions;
 - committed deliverables (`DEL`), scope exclusions, later work, and transition
   or migration boundary;
 - accepted observable success conditions (`SC`) versus review scenarios and

@@ -96,11 +96,16 @@ MUST be clean before staging: a pre-existing staged entry is ambiguous and
 requires stopping. Preserve pre-existing changes; never reset, stash, stage,
 or commit them.
 
-Tracked modifications, deletions, renames, or conflicts outside the current
-operation's explicitly owned paths make the commit ambiguous: stop rather than
-including, overwriting, or repairing them. Pre-existing untracked artifacts do
-not by themselves make a ticket-set creation ambiguous. In that case the
-ticket-set operation MAY continue only when it:
+Pre-existing tracked modifications, deletions, or renames outside the current
+operation's explicitly owned paths do not block an artifact write when the
+index is clean and those changes can be left untouched. Record the pre-write
+status, write only the operation's owned paths, and stage and commit an explicit
+allowlist of those paths. Stop if an owned path already has a pre-existing
+change, a conflict exists, or ownership of a path is ambiguous. Never include,
+overwrite, repair, reset, or stash unrelated changes.
+
+Pre-existing untracked artifacts do not by themselves make a ticket-set
+creation ambiguous. In that case the ticket-set operation MAY continue only when it:
 
 1. records the pre-write untracked-path inventory;
 2. writes only its newly allocated ticket-set paths and directly related clean

@@ -6,5 +6,9 @@
   "v2": {
     "format_path": "v2/format.md",
     "guide_path": "v2/heading-guide.md"
+  },
+  "v3": {
+    "format_path": "v3/format.md",
+    "guide_path": "v3/heading-guide.md"
   }
 }

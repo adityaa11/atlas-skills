@@ -50,9 +50,20 @@ an unversioned artifact's layout before changing it. Read the returned files
 and record the selected format version in the context index and supporting document, not in the
 reader-facing request.
 Keep the document revision (`vN` in both filenames) separate from the format
-version (`create-project-context@v2`). For a new request use revision `v1`;
-for a substantive refresh, create the next unused matching pair, preserve the
-older pair, and point the context index at the new pair. A legacy unversioned
+version (`create-project-context@v3` for new requests). For a new request use revision `v1`;
+an answer in the interactive review does not itself advance `vN`. Update the
+current matching pair and index in place for clarifications, corrections, and
+incremental decisions that elaborate the same project request. Advance to the
+next unused matching pair only when the accepted change materially redefines
+the project's objective, scope boundary, principal actors or authority,
+end-to-end workflow, committed deliverables, or success and acceptance basis;
+or when the user explicitly requests a new revision or format migration.
+Filling gaps in an in-progress draft or changing readiness from `needs-review`
+to `ready` does not by itself require a new revision. Judge the cumulative
+effect of accepted changes against the established project request, not the
+number of answers, writes, commits, questions, or chat sessions. Explain the specific
+material change when advancing, preserve the older pair, and point the index
+at the new pair. A legacy unversioned
 artifact may be migrated into the first versioned pair when the user requests
 this change; preserve its content and decision history.
 The [contract](references/contract.md) supplies trace-record, claim-state, and
@@ -82,6 +93,20 @@ unrelated Project Context merely because one exists in the repository.
    supports, what it only suggests, and which facts or decisions are absent or
    conflicted. Draft the strongest supported content for each heading; do not
    equate a populated heading with a satisfied purpose.
+   Preserve the selected format's reading order and required slots. In v3,
+   place Product Vision and Domain Definitions before Business Workflows.
+   Define each principal logical data object under Domain Definitions: what
+   one instance represents, supported attributes and relationships, and who
+   maintains it where established. Keep views, processes, modules, and menus
+   distinct from those objects. Begin Business Workflows with a numbered main
+   journey that reaches the business result. Give each meaningful process a
+   bounded section and a diagram showing its entry, decisions, result, and
+   handoff. Refer from each process to the objects defined above; identify
+   which objects it reads, creates, changes, or passes onward when supported. Place
+   module/menu direction after the process sections when
+   applicable. A setup sequence and a module catalog cannot substitute for
+   the main journey. Keep older formats pinned on refresh unless migration is
+   requested.
 4. **Inspect, probe, and research gaps.** Follow consequential clues in the
    supplied material and inspect relevant evidence. Choose the professional
    perspective suited to each material gap (for example business analysis,
@@ -94,6 +119,17 @@ unrelated Project Context merely because one exists in the repository.
    question; do not import a generic process, role, feature, risk, or regulation
    into the requested product without project-specific authority. A professional
    recommendation is an option, not an approved project decision.
+   For a user-facing application, survey the whole path before selecting an
+   interview question: the actor's meaningful result; principal data objects
+   and their relationships; the transaction and its lifecycle; consequential
+   rules, exceptions, and handoffs; then entry, authentication, navigation,
+   and initial setup needed to reach that work. For each object, check supported
+   attributes, responsible roles, and applicable create, view, change, and
+   remove/deactivate behavior. Use this as a coverage map, not a mandatory
+   question order. Probe access first only when it changes who can perform the
+   core work or the product boundary. Decide public content and self-sign-up
+   independently; neither implies the other. Do not presume either one,
+   unrestricted deletion, or one fixed setup order.
 5. **Determine the candidate end-product vision.** Synthesize the complete
    intended experience across main actors, from entry to meaningful result,
    including handoffs, exceptions, and product boundaries. Label unsupported
@@ -101,6 +137,19 @@ unrelated Project Context merely because one exists in the repository.
    reader-facing request. If evidence cannot support one coherent
    vision, present the plausible interpretations and the specific choice that
    distinguishes them instead of leaving an empty vision or inventing one.
+   When the requested product has a navigable application, identify the
+   supported module groups and user-facing destinations that will guide its
+   main navigation. Relate each destination to the work and actor it serves;
+   distinguish a module, a sidebar menu item, and a workflow step. If the
+   evidence only names a capability or module family, derive a plausible
+   menu grouping from the actors, work, and scope, then propose it for review
+   instead of presenting it as an approved menu. A mockup is not required.
+   When one is supplied, inspect its visible labels as additional evidence,
+   while keeping an example distinct from an accepted navigation decision.
+   Show how access and initial data-object setup lead into the first meaningful
+   business transaction, then how later objects participate in the complete
+   journey. Treat sign-in and data preparation as prerequisites where
+   applicable, not as replacements for business activity and decisions.
 6. **Record a Project Context draft.** Write
    the matching `.atlas/contexts/project-vN.md` and
    `.atlas/contexts/supporting-project-vN.md` pair, plus the index, using the selected format's
@@ -127,10 +176,18 @@ unrelated Project Context merely because one exists in the repository.
    supported meaning or weakening qualifications, evidence, or trace links.
    Give a sourced operational rule enough detail to make its decision and
    consequence understandable; do not expand a broad goal into invented
-   records, statuses, screens, or module flows. For a supported multi-actor or
-   branching workflow, include a compact diagram that shows handoffs or
-   decisions, alongside prose that explains its meaning. Do not remove a
-   useful diagram merely because a sentence describes the same journey.
+   records, statuses, screens, or module flows. In v3, include a compact
+   diagram for each meaningful process that shows its entry, decisions,
+   result, and handoff, alongside prose that explains its meaning. Earlier
+   pinned formats retain their selected diagram rule. Do not remove a useful
+   diagram merely because a sentence describes the same journey.
+   For a product with a sidebar, include a concise module-to-menu direction
+   under Business Workflows when supported: module group, menu label or
+   destination, purpose, primary actor, and relevant workflow. Distinguish
+   initial scope from later modules and describe role visibility only where
+   established. This is product navigation direction, not a screen inventory,
+   route specification, or permission matrix. Keep unconfirmed menu names,
+   grouping, and visibility in the supporting record and review.
    Explain domain terms and abbreviations in ordinary language on first use.
    On refresh, improve navigation without changing accepted claims. Give the
    artifact `draft` or `needs-review` status in the supporting document and the index until
@@ -152,21 +209,41 @@ unrelated Project Context merely because one exists in the repository.
    when every applicable purpose and the selected format's vision content are
    satisfied, the vision is confirmed by the user, trace links are coherent,
    and no material
-   contradiction or decision remains unresolved.
+   contradiction or decision remains unresolved. For v3, the delivery-review
+   exit must also be supported or confirmed before `ready`.
+   For v3, check that Success and Acceptance defines a delivery-review exit:
+   the agreed evidence to examine, how an in-scope deficiency differs from a
+   new request, and the decision that closes review or defers a remaining item.
+   Ground any reviewer, deadline, pass limit, or exception authority in project
+   evidence or user confirmation; keep unapproved proposals in the review.
 8. **Initiate the interactive review.** Show the draft and a compact coverage
-   board with the result for every heading. For the highest-priority gap,
+   board with the result for every heading. Identify the connected material
+   gaps across the end-to-end journey, object model, actor responsibilities,
+   rules, exceptions, scope, and acceptance. For the highest-impact cluster,
    explain what the evidence supports, propose wording or options, state why
-   the proposal fits the heading, then ask the smallest decision needed. Do
+   the proposal fits the headings, then ask a short set of related decisions
+   that lets the user describe the product more fully. Do
    not send a bare list of missing fields or generic prompts such as “What is
    your scope?” when the context supports a more useful proposal. Explicitly
    ask the user to confirm or correct the candidate vision's actors, start-to-finish
    experience, handoffs, exceptions, and boundaries. Do not infer confirmation
-   from silence. Reconcile each answer into the draft, reassess affected
-   headings, and use the revised context to formulate the next suggestion.
+   from silence. Reconcile each answer into the current draft revision, reassess
+   affected headings, and use the revised context to formulate the next suggestion.
+   Prioritize questions that resolve material product choices or unblock
+   several related sections. State what is already established and what remains
+   open; offer a plausible scenario or options grounded in the evidence, and
+   invite correction or missing steps. Do not turn a low-impact interaction
+   detail into a separate turn unless it blocks a consequential decision.
+   Before writing, compare the proposed change with the current
+   pair and retain every accepted claim, source, ID, and useful section unless
+   the user explicitly corrects or supersedes it.
    Continue this supported proposal and decision loop until the completion
-   test passes or the user leaves known gaps deferred. If gaps remain, keep
-   `needs-review` in the supporting document and the index; do not call the context complete
-   merely because the document exists.
+   test passes or the user leaves known gaps deferred. Once it passes, mark
+   the pair `ready`, state the closed review basis, and stop asking for further
+   refinement. Reopen only for a user correction, changed evidence, or an
+   explicit new revision; route new scope through a separate project decision.
+   If gaps remain, keep `needs-review` in the supporting document and the
+   index; do not call the context complete merely because the document exists.
 
 Keep the context at project level. Do not select a stack, design architecture,
 decompose implementation, create tickets, or turn research suggestions into
@@ -179,9 +256,13 @@ Before recording or revising the draft, check each heading against the guide's
 purpose, including any downstream lookup check in the selected guide, and
 check the request as a whole: a reader can tell what operational change is
 requested, how the main work reaches a meaningful result, which stated rules
-govern important decisions, and how that result will be examined. The
-provisional vision covers the
-main actors and complete experience or marks its gaps; each accepted `OUT` has
+govern important decisions, and how that result will be examined. A v3 request
+also makes the delivery-review exit and treatment of new requests clear. A
+request
+for a navigable application also makes supported module groups and sidebar
+destinations findable, with their workflow purpose and scope phase; unresolved
+navigation choices remain in the review record. The provisional vision covers
+the main actors and complete experience or marks its gaps; each accepted `OUT` has
 a plausible `DEL` or visible gap; each `DEL` supports an `OUT`; each `REQ` has
 a source or authority; and each `SC` judges an outcome. Confirm that
 boundaries, material decision owners where established or blocking, material
@@ -213,6 +294,7 @@ heading-level completion test after each interactive revision.
 
 Report the Project Context, supporting document, and index paths, readiness status (`draft`,
 `needs-review`, `ready`, or `stale`), the vision and whether the user confirmed
-it, satisfied and unsatisfied headings, inspected sources, remaining inferred
+it, the delivery-review exit for v3 or the open decision blocking it, satisfied
+and unsatisfied headings, inspected sources, remaining inferred
 or unknown claims, unresolved decisions, and the next context-aware action
 the artifact can support.

@@ -36,14 +36,22 @@ The six `##` headings set the reading order. Translate labels to the
 document's language where appropriate, while preserving their meaning and
 order. The `###` entries show their order; object names and process names are
 placeholders, and navigation is conditional. Under `## Definisi Domain`,
-define each principal logical data object the requested product uses or
-creates, such as Buku, Pengguna/Akun, or Peminjaman. For each object, explain
-what one instance represents, its supported attributes, who creates or
-maintains it, relevant lifecycle states, and its relationships to other
-objects. Include only details established by project evidence. Keep missing
-or candidate attributes, operations, and relationships in the supporting
+"domain" means the principal logical data objects or business records that
+the product uses or creates, such as Buku, Pengguna/Akun, or Peminjaman. It
+does not mean a functional area. Define only what each object *is*: what one
+instance represents, its supported business attributes or identifiers, who
+owns or maintains the data where established, relevant state names, and its
+relationships to other objects. A stable constraint that defines a valid
+object may appear here, such as one physical copy having its own identity.
+Include only details established by project evidence. Keep missing or
+candidate attributes, operations, and relationships in the supporting
 document and review. This is a conceptual data definition, not a physical
-database schema or table specification.
+database schema or table specification. Do not narrate how an object is
+created, checked, changed, or closed. The event that changes its state, the
+responsible actor's steps, conditions, exceptions, and business consequences
+belong in the owning workflow.
+Use separate short paragraphs or a list when an object's meaning, attributes,
+states, and relationships would otherwise form one dense block.
 
 `## Business Workflows` begins with `### Alur Utama`: a numbered path from
 entry to the requested business result, identifying actors, decisions,
@@ -55,6 +63,10 @@ above by their established names; link to their headings when that helps
 navigation. State which object each process reads, creates, changes, or
 passes onward when supported, and how related objects participate. Do not
 redefine an object in a workflow or treat a menu or module as a data object.
+State a consequential process rule once in its owning workflow and refer to
+it briefly from another section when necessary. Divide a process account by
+its entry, decisions or exceptions, and result when a single paragraph would
+hide those boundaries.
 Include a
 compact diagram for each
 process showing that boundary and the consequential flow; explain the diagram

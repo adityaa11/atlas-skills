@@ -34,6 +34,11 @@ supported detail.
 - Keep each paragraph or list item focused on one idea. Put the decision or
   result first, then its supporting detail. Use descriptive headings that name the content,
   not generic labels such as “More details.”
+- Do not treat a long sentence as a substitute for structure. If one paragraph
+  answers several reader questions or contains multiple branches, split it at
+  those questions or branches. Use bullets for parallel facts or conditions,
+  and numbering for steps whose order matters. Preserve the qualifications and
+  consequences when splitting; word count alone is not the goal.
 - Give long workflow chapters a short orientation and local sections for the
   distinct actors, handoffs, rules, and exceptions actually supported. For an
   evidenced multi-actor or branching journey, include a compact diagram near
@@ -74,7 +79,9 @@ supported detail.
   supports.
 - Use one `###` heading per principal logical data object under
   `## Definisi Domain`. Use paragraphs or lists for meaning, supported
-  attributes, ownership, lifecycle, and relationships.
+  attributes, ownership, lifecycle states, and relationships. Name states
+  without narrating the workflow that changes them. Put the trigger, actor,
+  transition, exception, and consequence in the owning workflow.
   Do not force a linear sequence or a single entry/exit pair on branching,
   repeating, or continuous processes.
 - Give cross-workflow relationships a direction and meaning when known, such as
@@ -82,6 +89,11 @@ supported detail.
   A link alone must not imply chronological execution. Use ordinary Markdown
   anchors or relative links; create new explicit IDs only if stable references
   cannot otherwise be maintained.
+- Assign each consequential claim one owning location before writing. A
+  domain entry owns object facts; a workflow owns actions and rules that govern
+  decisions or change an object. Context and Product Vision summarize the
+  requested change and resulting experience. When another section needs the
+  claim, use a short reference instead of restating its full conditions.
 - Keep the interactive coverage board and supporting record out of the reader-facing
   artifact. Put inspected sources, consequential claim states and authorities,
   the exact source code repository and commit, readiness, open decisions and
@@ -172,22 +184,57 @@ the vision before readiness is marked `ready`?
 **Reader question:** What principal data objects does the product use or
 create, what does each represent, and how are they related?
 
-Here, "domain" means a principal logical data object or record concept, not
-a broad department or functional area. Give each object a named `###`
-subsection. Define what one instance represents, supported business
-attributes, who creates or maintains it, relevant lifecycle states, and
-relationships to other objects. Name only attributes and rules supported by
-the user's decisions or inspected project evidence; record gaps and candidates
-in the supporting document and review. This is a conceptual definition, not
-a physical table, column list, or database design. A catalog may be a view of
-Buku; sign in may be a process involving Akun. Do not create separate data
-objects merely because the product has those views, processes, modules, or
-menus. Use stable object names so workflows can refer back to them.
+Here, "domain" means the principal logical data objects and business records
+the product uses or creates, not a department, feature area, or the complete
+business process. Give each principal object a named `###` subsection. Answer
+only these object questions where project evidence supports an answer:
+
+- What does one instance represent, and how is it distinguished from another?
+- Which business attributes or identifiers matter to the request?
+- Which other objects does it contain, reference, or belong to, and what does
+  that relationship mean?
+- Who owns or maintains its data, when established?
+- Which state names or stable validity constraints define the object, if they
+  are needed to understand it?
+
+Use a short opening definition, then separate paragraphs or bullets for
+distinct attribute, relationship, or state groups. These are conceptual facts,
+not a physical table, complete column list, or database design. Name only
+details supported by the user's decisions or inspected project evidence;
+record gaps and candidates in the supporting document and review. A catalog
+may be a view of Buku; sign in may be a process involving Akun. Do not create
+separate data objects merely because the product has those views, processes,
+modules, or menus. Use stable object names so workflows can refer back to them.
+
+Keep process narration out of the object definition: who clicks or scans,
+which check happens first, what event changes a status, what happens when a
+payment fails, how a penalty is calculated, and how stock is released belong
+in the relevant Business Workflow. A domain entry may list a status or a
+stored calculation factor because it describes the object; the conditions
+for entering that status or applying that factor belong in the workflow. If a
+sentence can be read as "when X happens, actor Y does Z, therefore Q," place
+the complete rule with that decision in Business Workflows. Keep only a brief
+reference in Domain when readers need the relationship.
+
+For placement only, a library example separates the two accounts:
+
+- **Definisi Domain — Peminjaman:** "Satu Peminjaman adalah paket peminjaman
+  dengan ID Peminjaman. Paket terhubung ke Akun Pengguna dan memuat Rincian
+  Peminjaman. Statusnya meliputi menunggu pengambilan, menunggu pelunasan,
+  aktif, gagal, dan selesai."
+- **Business Workflows — Pengambilan:** State who checks the ID and physical
+  copies, what starts the payment window, and what happens when payment
+  succeeds or expires.
+
+This illustrates section ownership; it does not add library behavior to
+other projects.
 
 **Generation check:** Can a reader tell what each principal object represents,
 which supported attributes and relationships matter to the request, and who
 maintains it where established? Do workflows use these object names
-consistently? Are missing definitions or relationships visible in review?
+consistently? Are missing definitions or relationships visible in review? Does
+each domain entry stop at object facts, with triggers, decisions, transitions,
+exceptions, and consequences explained in the owning workflow instead?
 
 ### `## Business Workflows`
 
@@ -477,3 +524,9 @@ it does not replace the project account.
    industry detail, and inventories of unknowns that do not change the request.
    Keep explicit source detail that defines an operational decision or
    acceptance; leave implementation detail to later artifacts.
+6. Read every Domain Definitions entry and Business Workflow side by side.
+   Move process narration from Domain to the workflow that owns the decision;
+   replace repeated object definitions in workflows with short references.
+   Check Context and Product Vision for repeated step-by-step rules. Split
+   paragraphs containing multiple reader questions or branches into focused
+   paragraphs, bullets, or numbered steps without losing supported meaning.

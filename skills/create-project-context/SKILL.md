@@ -97,9 +97,12 @@ unrelated Project Context merely because one exists in the repository.
    place Product Vision and Domain Definitions before Business Workflows.
    Define each principal logical data object under Domain Definitions: what
    one instance represents, supported attributes and relationships, and who
-   maintains it where established. Keep views, processes, modules, and menus
-   distinct from those objects. Begin Business Workflows with a numbered main
-   journey that reaches the business result. Give each meaningful process a
+   maintains it where established. Include state names or stable validity
+   constraints only when needed to define the object. Keep views, processes,
+   modules, and menus distinct from those objects. Put actions, decision
+   conditions, state changes, exceptions, and consequences in Business
+   Workflows, not in the object definitions. Begin Business Workflows with a
+   numbered main journey that reaches the business result. Give each meaningful process a
    bounded section and a diagram showing its entry, decisions, result, and
    handoff. Refer from each process to the objects defined above; identify
    which objects it reads, creates, changes, or passes onward when supported. Place
@@ -174,6 +177,15 @@ unrelated Project Context merely because one exists in the repository.
    only when the user explicitly asks for one.
    Organize dense material into small, named sections without dropping
    supported meaning or weakening qualifications, evidence, or trace links.
+   Do not compress several decisions or lifecycle steps into one paragraph.
+   Give each paragraph one reader question; use a short list for parallel
+   attributes, states, or rules, and numbered steps for an ordered journey.
+   In v3, keep an object's meaning, supported attributes, ownership, states,
+   and relationships in Domain Definitions. Put the trigger, actor actions,
+   state transitions, exceptions, and consequences in the owning Business
+   Workflow. A domain entry may name a state but should not retell the process
+   that enters or leaves it. State each consequential rule in one owning place
+   and use a short reference elsewhere when needed.
    Give a sourced operational rule enough detail to make its decision and
    consequence understandable; do not expand a broad goal into invented
    records, statuses, screens, or module flows. In v3, include a compact
@@ -286,6 +298,12 @@ Read the rendered structure from top to bottom and by individual section:
 each heading should answer a recognizable reader question, long blocks should
 have a useful split, and the supported claims and caveats from the input or
 prior artifact must still be recoverable.
+For v3, inspect every Domain Definitions entry for process narration and move
+it to the owning Business Workflow; inspect every workflow for repeated object
+definitions and replace them with a short reference. Then inspect Context and
+Product Vision for repeated step-by-step rules. Break remaining paragraphs
+that answer multiple reader questions into focused paragraphs or lists. Check
+that this editing preserves every supported decision, exception, and trace link.
 Stage and commit only the authored Project Context, companion supporting document, and
 index in the artifact repository, as the shared contract requires. Re-run the
 heading-level completion test after each interactive revision.

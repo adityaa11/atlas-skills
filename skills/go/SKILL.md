@@ -24,6 +24,10 @@ skills repository. Commit authorized implementation source and test paths in
 the code repository. Bind each durable checkpoint to that exact code
 commit, then commit the checkpoint record separately in the artifact
 repository. Never copy source code into the artifact repository.
+For a new ticket, resolve the exact ID through `tickets/by-id/<TICKET-ID>.md`
+and the linked ticket-set index. When committing a GO checkpoint, update only
+that ticket's locator with the latest GO checkpoint path in the same artifact
+commit. Verify the linked records before treating a pointer as workflow state.
 
 ## Before implementation
 

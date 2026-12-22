@@ -6,7 +6,7 @@ working result and its acceptance, as in the SAFARA business PRD. Use SAFARA
 for the information relationship, not as a required domain-specific outline.
 
 Use these six `##` headings, in order, for a new
-`.atlas/contexts/project-vN.md`:
+`.atlas/contexts/project/project-vN.md`:
 
 ```md
 # Project Context — <project name>
@@ -122,7 +122,8 @@ starts with a relative link to `project-vN.md`, identifies the same document
 revision, and holds user decisions, probing findings, source and claim-state
 mapping, proposed wording, and a focused list of confirmations still needed.
 Each pending confirmation names why it matters and the next question. The
-context index links both files and identifies the current pair. The document
+root context index links both files and the local Project index and identifies
+the current pair. The local index routes readers to sections of that pair. The document
 revision `vN` is separate from the format version `create-project-context@v3`.
 Interactive clarifications and incremental decisions update the current pair
 without changing `vN`. A new matching pair is required only for a material
@@ -148,8 +149,9 @@ notes, drafting commentary, and research-method notes. Record inspected sources,
 consequential `OUT`, `DEL`, `REQ`, and `SC` records, source code repository and
 exact commit, readiness, review focus, and drift triggers in the companion
 `supporting-project-vN.md`. Record format version and readiness in the supporting document
-and context index, rather than in the request body. The context index locates
-the project document and its supporting record. Do not cite an uninspected source.
+and root context index, rather than in the request body. The root index locates
+the project document, its supporting record, and its local navigation index.
+Do not cite an uninspected source.
 
 Keep stable `OUT`, `DEL`, `REQ`, and `SC` IDs and links in the supporting
 document according to [contract.md](../../references/contract.md). The reader-facing request

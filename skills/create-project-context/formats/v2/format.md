@@ -6,7 +6,7 @@ working result and its acceptance, as in the SAFARA business PRD. Use SAFARA
 for the information relationship, not as a required domain-specific outline.
 
 Use these four literal `##` headings, in order, for a new
-`.atlas/contexts/project-vN.md`:
+`.atlas/contexts/project/project-vN.md`:
 
 ```md
 # Project Context — <project name>

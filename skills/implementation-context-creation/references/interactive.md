@@ -163,7 +163,7 @@ IMPLEMENTATION CONTEXT PREVIEW
 Status: ready
 Inputs:
 - current versioned Project Context and supporting document linked from .atlas/contexts/index.md
-- .atlas/contexts/stack.md
+- current Stack Context and supporting record linked from .atlas/contexts/index.md, if present
 - repository evidence: [paths]
 
 Project state: [greenfield | existing-code | hybrid] — [evidence]
@@ -203,7 +203,7 @@ Please confirm, revise a phase, continue researching, or keep this as draft.
 If the user requests a revision, update only the affected map and rerun the
 readiness check. If the user confirms, write the approved artifact and index
 entry. If no canonical index exists, follow repository convention; otherwise
-use `.atlas/contexts/implementation/index.md` and the established index.
+use `.atlas/contexts/implementation/index.md` and the context index.
 
 ## 7. Support natural navigation
 

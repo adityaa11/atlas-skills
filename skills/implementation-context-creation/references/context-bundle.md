@@ -21,8 +21,9 @@ Use repository convention when present. Otherwise use:
         └── M2-<short-name>.md
 ```
 
-`implementation.md` is the canonical entry point. The repository-wide context
-index links to it. Do not make every child document a top-level context entry.
+`implementation/index.md` is the canonical entry point. The context
+`index.md` links to it. Do not make every child document a top-level
+context entry.
 
 ## Entry-point index
 

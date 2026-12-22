@@ -103,9 +103,14 @@ choosing the context layout or writing its entry-point index.
 2. Follow the canonical context index to the current versioned Project
    Context. Read its matching supporting document for decision status and
    material unresolved boundaries.
-3. Locate the current Stack Context at `.atlas/contexts/stack.md` if present. If it is absent, state which
-   stack decisions are inherited, unknown, or intentionally deferred rather
-   than inventing a baseline.
+3. Follow the canonical context index to the current versioned Stack Context
+   and its matching supporting record, if present. For a legacy `stack.md`,
+   follow its index entry without assuming a versioned filename. If no Stack
+   Context entry exists, state which stack decisions are inherited, unknown,
+   or intentionally deferred rather than inventing a baseline.
+   Follow the root index to each context's local index for section routing;
+   expand to the full active pair when the implementation
+   decision needs broader context or an end-to-end consistency check.
 4. Inspect high-signal repository evidence: repository guidance, current
    source boundaries, tests, build and runtime metadata, integration points,
    data contracts, and existing context artifacts. Do not read the entire

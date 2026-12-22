@@ -24,6 +24,10 @@ under `.atlas/checkpoints/`. Commit authorized remediation source and test paths
 in the code repository, bind the checkpoint to that exact code commit,
 then commit the checkpoint record separately in the artifact repository. Never
 copy source code into the artifact repository.
+For a new ticket, use `tickets/by-id/<TICKET-ID>.md` to locate its effective
+ticket and latest workflow records. Update that ticket's locator with the new
+CFC checkpoint path in the same artifact commit; verify the actual CK and HMN
+records before accepting remediation authority.
 
 ## Preflight
 

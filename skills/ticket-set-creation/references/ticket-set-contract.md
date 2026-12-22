@@ -26,6 +26,12 @@ The ticket-set index is the entry point. It records:
 
 Use stable IDs. Preserve superseded ticket history and mappings; do not reuse
 an old ticket ID for a materially different contract.
+For each new ticket, create the shared Artifact Store Contract's
+`tickets/by-id/<TICKET-ID>.md` locator with links to this set index and the
+effective ticket record. Keep ticket IDs safe as path components: letters,
+digits, hyphens, or underscores, starting with a letter or digit. The locator
+is only a lookup aid; this set index remains the source for registry,
+dependencies, and eligible work.
 
 For a planning amendment that touches several tickets, identify one owner of
 each new implementation contract in the existing ticket registry/handoff

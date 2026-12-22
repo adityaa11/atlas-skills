@@ -1,0 +1,22 @@
+{
+  "v1": {
+    "format_path": "v1/format.md",
+    "guide_path": "v1/heading-guide.md"
+  },
+  "v2": {
+    "format_path": "v2/format.md",
+    "guide_path": "v2/heading-guide.md"
+  },
+  "v3": {
+    "format_path": "v3/format.md",
+    "guide_path": "v3/heading-guide.md"
+  },
+  "v4": {
+    "format_path": "v4/format.md",
+    "guide_path": "v4/heading-guide.md"
+  },
+  "v5": {
+    "format_path": "v5/format.md",
+    "guide_path": "v5/heading-guide.md"
+  }
+}

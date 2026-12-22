@@ -20,15 +20,17 @@ creating or revising a ticket set.
 
 ## Resolve authority and source material
 
-1. Resolve and validate the artifact store using the shared Atlas Artifact Store
-   Contract. Read the Implementation Context entry-point index first.
+1. Resolve and validate the artifact store using the shared Atlas Artifact
+   Store Contract. Read the Implementation Context entry-point index first.
+   Write ticket sets only under `.atlas/tickets/`.
 2. Start from the user-named milestone/work package. If the user instead gives
    a bounded scope, map it to an existing milestone or work package before
    creating tickets. Do not invent a milestone or silently advance to one.
 3. From the index, read only the selected milestone, its direct dependencies,
    relevant decision records, verification records, and execution-planning-map
-   entries. Trace those records back to the required Project and Stack Context
-   sections. Inspect only high-signal code, tests, runtime/configuration, and
+   entries. Follow the root context index to the Project and Stack local
+   indexes to locate the required current sections. Inspect only
+   high-signal code, tests, runtime/configuration, and
    interface evidence needed to reconcile the selected scope with reality.
 4. Preserve accepted architecture, dependency, fixture-replacement, runtime,
    and authority boundaries. If sources conflict, a necessary decision is
@@ -275,7 +277,9 @@ capability.
 ## Write the ticket set
 
 Write the ticket-set index and ticket records under the validated artifact
-store, following its naming convention. The index identifies source contexts,
+store, following its naming convention. Create a `tickets/by-id/<TICKET-ID>.md`
+locator for each new ticket and link it to the ticket record and set index;
+reserve and commit those paths with the ticket set. The index identifies source contexts,
 selected milestone, ticket status, dependencies, parallel-safe work, batch
 order, and entrypoint/endpoint/handoff graph. Every ticket follows the schema
 in the ticket-set contract and has stable identifiers for ticket, review rows,

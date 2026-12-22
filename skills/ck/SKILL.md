@@ -27,10 +27,15 @@ CK MUST NOT substitute its own broader or narrower interpretation.
 
 Before resolving a ticket or writing a review, resolve and validate the
 artifact store using the [shared Atlas Artifact Store Contract](../_shared/atlas-artifact-store-contract.md).
-Read tickets/checkpoints from `.atlas/tickets/` and `.atlas/checkpoints/`; write
-each consolidated review, supplemental freeze, and replacement freeze under
-`.atlas/feedback/`. Bind every record to the reviewed code commit and
+Read tickets and checkpoints from `.atlas/tickets/` and `.atlas/checkpoints/`;
+write each consolidated review, supplemental freeze, and replacement freeze
+under `.atlas/feedback/`.
+Bind every record to the reviewed code commit and
 commit only artifact-repository paths.
+For a new ticket, use `tickets/by-id/<TICKET-ID>.md` to find its effective
+ticket and latest checkpoints. Update that ticket's locator with the new CK
+review path in the same artifact commit. A locator does not replace the frozen
+ticket or checkpoint verification.
 
 ## First review
 

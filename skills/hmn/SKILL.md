@@ -18,9 +18,13 @@ HMN MUST NOT substitute its own broader or narrower interpretation.
 
 Before reconstructing workflow state or issuing a decision, resolve and
 validate the artifact store using the [shared Atlas Artifact Store Contract](../_shared/atlas-artifact-store-contract.md).
-Read tickets/checkpoints from `.atlas/tickets/` and `.atlas/checkpoints/` and
-write durable HMN records only under `.atlas/feedback/`. Bind the record to the
+Read tickets and checkpoints from `.atlas/tickets/` and `.atlas/checkpoints/`
+and write durable HMN records only under `.atlas/feedback/`. Bind the record to the
 exact code commit and commit only artifact-repository paths.
+For a new ticket, use `tickets/by-id/<TICKET-ID>.md` to locate its ticket and
+latest GO, CFC, and CK records. Update that ticket's locator with the new HMN
+record path in the same artifact commit. Verify record order and authority in
+the linked artifacts; the locator itself authorizes nothing.
 
 HMN does not implement production code, perform CFC work, perform CK review, issue `PASS`, change ticket acceptance criteria, or create a new lifecycle state. Its job is:
 

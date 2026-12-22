@@ -1,5 +1,8 @@
 # Atlas Skills
 
+Version: `V.A.2.0.0`. See [release notes](RELEASE_NOTES.md) for all changes on
+the `worker1` branch.
+
 Reusable Atlas workflow skills and command-line setup for a separate artifact
 repository. The code repository keeps source code; the artifact
 repository stores durable contexts, tickets, checkpoints, reviews, and
